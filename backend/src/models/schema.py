@@ -8,22 +8,10 @@ Combines storage models (Path 1) with AI service models (Path 2).
 """
 
 from datetime import datetime
-from enum import Enum
 from typing import List, Optional, Dict, Any, Tuple, Union, Literal
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from pydantic import BaseModel, Field as PydanticField, field_validator, validator
-
-
-class FieldType(str, Enum):
-    """Supported field types for template fields."""
-    TEXT = "text"
-    NUMBER = "number"
-    DATE = "date"
-    EMAIL = "email"
-    PHONE = "phone"
-    ADDRESS = "address"
-    CUSTOM = "custom"
 
 
 class Position(BaseModel):
@@ -180,27 +168,6 @@ class FieldUpdate(BaseModel):
         }
 
 
-class UpdateRequest(BaseModel):
-    """
-    Represents a natural language request to update document fields.
-
-    Used by AI services for natural language processing.
-    """
-    template_id: str = PydanticField(..., description="ID of the template to update")
-    command: str = PydanticField(
-        ...,
-        description="Natural language command describing the updates"
-    )
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "template_id": "tmpl_123",
-                "command": "Change the client name to Jane Smith and set the date to January 15, 2024"
-            }
-        }
-
-
 class ParsedUpdate(BaseModel):
     """
     Result of parsing an update command.
@@ -247,68 +214,3 @@ class TemplateUpdateRequest(BaseModel):
     document_text: Optional[str] = PydanticField(None, min_length=1)
     fields: Optional[List[Field]] = None
     metadata: Optional[Dict[str, Any]] = None
-
-
-class FieldUpdateRequest(BaseModel):
-    """Request model for updating field values in a template."""
-    field_updates: Dict[str, str] = PydanticField(
-        ...,
-        description="Mapping of field names to their new values"
-    )
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "field_updates": {
-                    "recipient_name": "Jane Smith",
-                    "date": "2024-01-20"
-                }
-            }
-        }
-
-
-class TemplateResponse(BaseModel):
-    """Response model for template operations."""
-    success: bool = PydanticField(..., description="Whether the operation succeeded")
-    template_id: Optional[str] = PydanticField(None, description="ID of the template")
-    message: str = PydanticField(..., description="Response message")
-    template: Optional[Template] = PydanticField(None, description="Template data (if applicable)")
-
-
-class TemplateListResponse(BaseModel):
-    """Response model for listing templates."""
-    success: bool = PydanticField(..., description="Whether the operation succeeded")
-    templates: List[Template] = PydanticField(default_factory=list, description="List of templates")
-    count: int = PydanticField(..., ge=0, description="Total number of templates")
-
-
-class DocumentUploadResponse(BaseModel):
-    """Response model for document upload operations."""
-    success: bool = PydanticField(..., description="Whether the operation succeeded")
-    file_id: Optional[str] = PydanticField(None, description="ID of the uploaded file")
-    message: str = PydanticField(..., description="Response message")
-    metadata: Dict[str, Any] = PydanticField(
-        default_factory=dict,
-        description="Upload metadata (filename, size, type, etc.)"
-    )
-
-
-class ErrorResponse(BaseModel):
-    """Response model for error cases."""
-    success: bool = PydanticField(default=False, description="Always False for errors")
-    error: str = PydanticField(..., description="Error type")
-    message: str = PydanticField(..., description="Detailed error message")
-    details: Optional[Dict[str, Any]] = PydanticField(
-        None,
-        description="Additional error details"
-    )
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "success": False,
-                "error": "TemplateNotFound",
-                "message": "Template with ID abc123 not found",
-                "details": {"template_id": "abc123"}
-            }
-        }

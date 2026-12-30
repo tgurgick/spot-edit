@@ -5,22 +5,14 @@ from .schema import (
     Field,
     FieldModel,  # Alias for Field (backward compatibility)
     Template,
-    # Field types and structures
-    FieldType,
+    # Field structures
     Position,
     # AI Service models (Path 2)
     FieldUpdate,
-    UpdateRequest,
     ParsedUpdate,
     # API Request models (Path 3)
     TemplateCreateRequest,
     TemplateUpdateRequest,
-    FieldUpdateRequest,
-    # API Response models (Path 3)
-    TemplateResponse,
-    TemplateListResponse,
-    DocumentUploadResponse,
-    ErrorResponse,
 )
 
 __all__ = [
@@ -28,20 +20,12 @@ __all__ = [
     "Field",
     "FieldModel",
     "Template",
-    # Field types and structures
-    "FieldType",
+    # Field structures
     "Position",
     # AI Service models
     "FieldUpdate",
-    "UpdateRequest",
     "ParsedUpdate",
     # API Request models
     "TemplateCreateRequest",
     "TemplateUpdateRequest",
-    "FieldUpdateRequest",
-    # API Response models
-    "TemplateResponse",
-    "TemplateListResponse",
-    "DocumentUploadResponse",
-    "ErrorResponse",
 ]
