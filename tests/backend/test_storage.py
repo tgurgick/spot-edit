@@ -14,7 +14,6 @@ from backend.src.models.schema import (
     Template,
     Field,
     FieldModel,  # Alias
-    FieldType,
     Position,
     TemplateUpdateRequest,
 )
