@@ -28,20 +28,7 @@ export interface Template {
   fields: Field[];
 }
 
-// Template metadata for list views
-export interface TemplateMetadata {
-  id: string;
-  name: string;
-  createdAt: string;
-  updatedAt?: string;
-  fieldCount: number;
-}
-
 // API Request/Response types
-
-export interface UploadDocumentRequest {
-  file: File;
-}
 
 export interface UploadDocumentResponse {
   documentText: string;
@@ -94,22 +81,6 @@ export interface ErrorResponse {
   error: string;
   message: string;
   details?: any;
-}
-
-// UI State types
-
-export interface UploadState {
-  file: File | null;
-  uploading: boolean;
-  error: string | null;
-}
-
-export interface ConfirmationState {
-  documentText: string;
-  fields: Field[];
-  selectedField: string | null;
-  saving: boolean;
-  error: string | null;
 }
 
 // Chat interface types (for Path 5)
