@@ -21,12 +21,10 @@ interface TemplateStore {
   // Actions for template list
   fetchTemplates: () => Promise<void>;
   deleteTemplate: (id: string) => Promise<void>;
-  clearTemplates: () => void;
 
   // Actions for current template
   loadTemplate: (id: string) => Promise<void>;
   clearCurrentTemplate: () => void;
-  updateCurrentTemplate: (template: Template) => void;
 
   // Actions for chat
   addMessage: (message: Omit<ChatMessage, 'id' | 'timestamp'>) => void;
@@ -79,10 +77,6 @@ export const useTemplateStore = create<TemplateStore>((set, get) => ({
     }
   },
 
-  clearTemplates: () => {
-    set({ templates: [], templatesError: null });
-  },
-
   // Current template actions
   loadTemplate: async (id: string) => {
     set({ isLoadingTemplate: true, templateError: null });
@@ -99,10 +93,6 @@ export const useTemplateStore = create<TemplateStore>((set, get) => ({
 
   clearCurrentTemplate: () => {
     set({ currentTemplate: null, templateError: null, chatMessages: [] });
-  },
-
-  updateCurrentTemplate: (template: Template) => {
-    set({ currentTemplate: template });
   },
 
   // Chat actions
