@@ -2,7 +2,7 @@
 import time
 import traceback
 from typing import Callable
-from fastapi import Request, Response, status
+from fastapi import Request, status
 from fastapi.responses import JSONResponse
 
 
@@ -81,45 +81,4 @@ async def error_handling_middleware(request: Request, call_next: Callable):
                 "error": "Internal server error",
                 "detail": "An unexpected error occurred. Please try again later."
             }
-        )
-
-
-def validate_file_size(file_size: int, max_size_mb: int = 10) -> None:
-    """
-    Validate file size.
-
-    Args:
-        file_size: Size of file in bytes
-        max_size_mb: Maximum allowed size in MB
-
-    Raises:
-        ValueError: If file is too large
-    """
-    max_size_bytes = max_size_mb * 1024 * 1024
-
-    if file_size > max_size_bytes:
-        raise ValueError(f"File size exceeds maximum allowed size of {max_size_mb}MB")
-
-
-def validate_file_extension(filename: str, allowed_extensions: list = None) -> None:
-    """
-    Validate file extension.
-
-    Args:
-        filename: Name of the file
-        allowed_extensions: List of allowed extensions (e.g., ['.txt', '.pdf', '.docx'])
-
-    Raises:
-        ValueError: If file extension is not allowed
-    """
-    if allowed_extensions is None:
-        allowed_extensions = ['.txt', '.pdf', '.docx', '.doc']
-
-    from pathlib import Path
-    file_extension = Path(filename).suffix.lower()
-
-    if file_extension not in allowed_extensions:
-        raise ValueError(
-            f"File type '{file_extension}' is not supported. "
-            f"Allowed types: {', '.join(allowed_extensions)}"
         )
