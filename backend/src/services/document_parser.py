@@ -76,10 +76,8 @@ class DocumentParser:
                 return cls.extract_text_from_txt(file)
             elif file_type == 'pdf':
                 return cls.extract_text_from_pdf(file)
-            elif file_type == 'docx':
-                return cls.extract_text_from_docx(file)
             else:
-                raise UnsupportedFileTypeError(f"Unsupported file type: {file_type}")
+                return cls.extract_text_from_docx(file)
         except DocumentParsingError:
             raise
         except Exception as e:
